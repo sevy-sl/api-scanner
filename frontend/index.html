@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>API Scanner</title>
+	<style>
+		body {
+			font-family: Arial;
+			color: rgb(255, 255, 255);
+			background: #232323;
+			max-width: 800px;
+			margin: 40px auto;
+		}
+
+		h1 {
+			-webkit-text-stroke: black 1px;
+		}
+
+		input {
+			border: black 1px solid;
+			background: #d6d6d6;
+			border-radius: 5px;
+			width: 70%;
+			padding: 10px;
+		}
+		button {
+			background: #d6d6d6;
+			border: black 1px solid;
+			border-radius: 5px;
+			padding: 10px;
+		}
+		pre {
+			border: #171717 1px solid;
+			border-radius: 5px;
+			background: #353535;
+			padding: 10px;
+			margin-top: 20px;
+		}
+	</style>
+</head>
+<body>
+
+	<h1>API Scanner</h1>
+
+	<input id="url" placeholder="https://example.com" />
+	<button onclick="scan()">Scan</button>
+
+	<pre id="output"></pre>
+
+	<script>
+	async function scan() {
+        const url = document.getElementById('url').value;
+
+        const res = await fetch(`/scan?url=${encodeURIComponent(url)}`);
+        const data = await res.json(); 
+
+        document.getElementById('output').innerText = JSON.stringify(data, null, 2)
+    }
+	</script>
+
+</body>
+</html>
