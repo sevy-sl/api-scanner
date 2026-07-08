@@ -4,12 +4,19 @@ build-backend = 'setuptools.build_meta'
 
 [project]
 name = 'apiscanner'
-version = '0.1.0'
+version = '0.2.0'
+description = 'A FastAPI web security scanner'
+requires-python = '>=3.14'
+
 dependencies = [
 	'fastapi',
 	'uvicorn',
-	'httpx'
+	'httpx',
+	'sqlalchemy',
+	'python-jose[cryptography]',
+	'pwdlib',
+	'python-dotenv'
 ]
 
 [tool.fastapi]
-entrypoint = "backend.main:app"
+entrypoint = 'backend.main:app'
