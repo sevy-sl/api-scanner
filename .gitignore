@@ -1,0 +1,6 @@
+__pycache__/
+.fastapicloud/
+*.pyc
+.DS_store
+app.db
+.env

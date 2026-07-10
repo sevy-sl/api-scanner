@@ -1,6 +1,6 @@
 # API Scanner
 
-A FastAPI application that analyzes websites for common security issues and stores scan history for authenticated users.
+A FastAPI application that analyzes websites for common security issues and stores scan history for authenticated users
 
 ## Default Page
 
@@ -16,6 +16,7 @@ A FastAPI application that analyzes websites for common security issues and stor
 - JWT-based authorization
 - Scans history with SQLite
 - API documentation with Swagger UI
+- Docker support
 
 ## Tech Stack
 
@@ -26,6 +27,7 @@ A FastAPI application that analyzes websites for common security issues and stor
 - Pydantic
 - JWT authentication
 - HTTPX
+- Docker
 
 ## How It Works
 
@@ -48,25 +50,37 @@ cd api-scanner
 
 ```bash
 python3 -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
+source venv/bin/activate
+```
+
+Windows:
+
+```bash
+venv\Scripts\activate
 ```
 
 ### 3. Install dependencies
 
 ```bash
-pip install -r requirements.txt
+pip install .
 ```
 
 ### 4. Configure environment variables
 
-Create a `.env` file:
+Copy the example environment file:
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` and set your values:
 
 ```env
-SECRET_KEY=your_secret_key
+SECRET_KEY=change_this
 DATABASE_URL=sqlite:///./backend/app.db
 ```
 
-### 5. Run
+### 5. Run application
 
 ```bash
 fastapi dev
@@ -80,4 +94,18 @@ FastAPI automatically provides interactive API documentation:
 http://127.0.0.1:8000/docs
 ```
 
-You can register users, log in, authorize requests and test protected endpoints directly from Swagger UI.
+You can register users, log in, authorize requests and test protected endpoints directly from Swagger UI
+
+## Docker
+
+### Build image
+
+```bash
+docker build -t apiscanner .
+```
+
+### Run container
+
+```bash
+docker run --env-file .env -p 8000:8000 apiscanner
+```
